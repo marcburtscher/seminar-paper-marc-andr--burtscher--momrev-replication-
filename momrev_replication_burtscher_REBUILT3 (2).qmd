@@ -1,0 +1,497 @@
+---
+title: ""
+author: ""
+format:
+  html:
+    toc: false
+    number-sections: false
+  pdf:
+    toc: false
+    number-sections: false
+execute:
+  echo: false
+  warning: false
+  message: false
+editor: source
+---
+
+```{=html}
+<style>
+.toc-page { margin-top: 1.2rem; }
+.toc-title { font-size: 2.1rem; font-weight: 700; margin-bottom: 2.2rem; }
+.toc-entry, .toc-subentry {
+  display: flex;
+  align-items: baseline;
+  margin: 0.95rem 0;
+  color: #0837d1;
+}
+.toc-entry { font-size: 1.35rem; font-weight: 700; }
+.toc-subentry { font-size: 1.08rem; font-weight: 500; margin-left: 2rem; }
+.toc-text { white-space: nowrap; }
+.toc-dots {
+  flex: 1 1 auto;
+  border-bottom: 2px dotted #444;
+  margin: 0 0.8rem 0 0.8rem;
+  transform: translateY(-0.18rem);
+}
+.toc-page-no { min-width: 2rem; text-align: right; color: #111; }
+.pagebreak { page-break-after: always; }
+.centerpage { text-align: center; line-height: 1.85; }
+</style>
+```
+
+```{r}
+suppressPackageStartupMessages({
+  library(tidyverse)
+  library(DBI)
+  library(RSQLite)
+  library(dbplyr)
+  library(lmtest)
+  library(sandwich)
+  library(knitr)
+  library(kableExtra)
+})
+
+db_path <- "/home/shared/data/tidy_finance.sqlite"
+
+tidy_finance <- dbConnect(SQLite(), db_path, extended_types = TRUE)
+crsp_monthly_tbl <- tbl(tidy_finance, "crsp_monthly")
+crsp_signals_tbl <- tbl(tidy_finance, "crsp_monthly_signals")
+ff3 <- tbl(tidy_finance, "factors_ff3_monthly")
+momf <- tbl(tidy_finance, "factors_momentum_monthly")
+
+signal_june <- crsp_signals_tbl %>%
+  select(permno, date, MomRev) %>%
+  collect() %>%
+  filter(!is.na(MomRev), format(date, "%m") == "06") %>%
+  transmute(
+    permno,
+    signal_year = as.integer(format(date, "%Y")),
+    MomRev
+  )
+
+returns_monthly <- crsp_monthly_tbl %>%
+  select(permno, date, ret_excess, mktcap_lag) %>%
+  collect() %>%
+  filter(date >= as.Date("1965-07-01"), date <= as.Date("2001-12-01")) %>%
+  transmute(
+    permno,
+    month = date,
+    ret_excess,
+    mktcap_lag,
+    signal_year = ifelse(
+      as.integer(format(date, "%m")) >= 7,
+      as.integer(format(date, "%Y")),
+      as.integer(format(date, "%Y")) - 1
+    )
+  )
+
+stocks <- returns_monthly %>%
+  inner_join(signal_june, by = c("permno", "signal_year")) %>%
+  filter(!is.na(ret_excess), !is.na(mktcap_lag), !is.na(MomRev))
+
+port_rets <- stocks %>%
+  group_by(month) %>%
+  mutate(decile = ntile(MomRev, 10)) %>%
+  group_by(month, decile) %>%
+  summarise(
+    vw_ret = weighted.mean(ret_excess, w = mktcap_lag, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(decile = paste0("D", decile)) %>%
+  tidyr::pivot_wider(names_from = decile, values_from = vw_ret) %>%
+  arrange(month) %>%
+  mutate(long_short = D10 - D1)
+
+mean_return <- mean(port_rets$long_short, na.rm = TRUE)
+sd_return <- sd(port_rets$long_short, na.rm = TRUE)
+fit_mean <- lm(long_short ~ 1, data = port_rets)
+nw_mean <- coeftest(fit_mean, vcov = NeweyWest(fit_mean, lag = 6))
+
+summary_stats <- tibble(
+  Statistic = c(
+    "Mean monthly return",
+    "Standard deviation",
+    "Newey–West t-stat (6 lags)",
+    "p-value",
+    "Number of months"
+  ),
+  Value = c(
+    mean_return,
+    sd_return,
+    as.numeric(nw_mean[1, "t value"]),
+    as.numeric(nw_mean[1, "Pr(>|t|)"]),
+    nrow(port_rets)
+  )
+)
+
+ff3_data <- ff3 %>%
+  select(date, mkt_excess, smb, hml) %>%
+  collect() %>%
+  rename(month = date)
+
+mom_data <- momf %>%
+  select(date, mom) %>%
+  collect() %>%
+  rename(month = date)
+
+reg_data <- port_rets %>%
+  select(month, long_short) %>%
+  inner_join(ff3_data, by = "month") %>%
+  inner_join(mom_data, by = "month") %>%
+  drop_na()
+
+capm_fit <- lm(long_short ~ mkt_excess, data = reg_data)
+ff3_fit <- lm(long_short ~ mkt_excess + smb + hml, data = reg_data)
+ffc4_fit <- lm(long_short ~ mkt_excess + smb + hml + mom, data = reg_data)
+
+run_nw <- function(fit, model_name) {
+  nw <- coeftest(fit, vcov = NeweyWest(fit, lag = 6))
+  tibble(
+    Model = model_name,
+    term = rownames(nw),
+    estimate = nw[, "Estimate"],
+    statistic = nw[, "t value"],
+    p.value = nw[, "Pr(>|t|)"]
+  )
+}
+
+reg_results <- bind_rows(
+  run_nw(capm_fit, "CAPM"),
+  run_nw(ff3_fit, "FF3"),
+  run_nw(ffc4_fit, "FF-C4")
+)
+
+alpha_table <- reg_results %>%
+  filter(term == "(Intercept)")
+
+cum_plot_data <- port_rets %>%
+  mutate(cum_growth = cumprod(1 + long_short))
+```
+
+```{=html}
+<div style="height: 8vh;"></div>
+<div class="centerpage">
+  <div style="font-size: 1.1em; font-weight: 600;">UNIVERSITY OF LIECHTENSTEIN</div>
+  <div style="height: 6vh;"></div>
+  <div style="font-size: 1.85em; font-weight: 700;">Replication and Asset Pricing Analysis of the<br>MomRev Anomaly<br>(1965–2001)</div>
+  <div style="height: 5vh;"></div>
+  <div style="font-size: 1.2em;">Seminar Paper</div>
+  <div style="height: 4vh;"></div>
+  <div>Course: Empirical Methods</div>
+  <div>Programme: Master in Innovative Finance</div>
+  <div style="height: 4vh;"></div>
+  <div>Submitted by</div>
+  <div style="font-weight: 600;">Marc André Burtscher</div>
+  <div style="height: 3vh;"></div>
+  <div>Submitted to</div>
+  <div>Prof. Dr. Gianluca De Nard</div>
+  <div>Prof. Dr. Sebastian Stöckl</div>
+</div>
+<div class="pagebreak"></div>
+```
+
+```{=latex}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Large \textbf{UNIVERSITY OF LIECHTENSTEIN}\par}
+\vspace{2.5cm}
+{\LARGE \textbf{Replication and Asset Pricing Analysis of the MomRev Anomaly \\ (1965--2001)}\par}
+\vspace{2cm}
+{\large Seminar Paper\par}
+\vspace{1.5cm}
+{\large Course: Empirical Methods\par}
+{\large Programme: Master in Innovative Finance\par}
+\vspace{1.5cm}
+{\large Submitted by\par}
+{\large \textbf{Marc Andr\'e Burtscher}\par}
+\vspace{1cm}
+{\large Submitted to\par}
+{\large Prof. Dr. Gianluca De Nard\par}
+{\large Prof. Dr. Sebastian St\"ockl\par}
+\vfill
+\end{titlepage}
+```
+
+## Abstract
+
+This seminar paper replicates the MomRev anomaly following Chan and Ko (2006) and evaluates the performance of the corresponding long–short strategy in the period from 1965 to 2001. Stocks are sorted into decile portfolios based on the June signal assignment, and monthly value-weighted long–short returns are computed as the difference between the highest and lowest signal deciles. The results show that the replicated strategy produces a positive and statistically significant average return in the raw portfolio analysis. Additional time-series regressions reveal that the return spread remains significant under the CAPM, becomes weaker under the Fama–French three-factor model, and disappears in the Carhart four-factor model once momentum is included. Overall, the replication is broadly consistent with the original findings and suggests that the profitability of the MomRev strategy is largely explained by its exposure to established risk factors, especially momentum.
+
+**Keywords:** MomRev, anomaly replication, momentum, long-term reversal, factor models, CAPM, Fama–French, Carhart
+
+```{=latex}
+\newpage
+```
+
+```{=html}
+<div class="pagebreak"></div>
+```
+
+```{=html}
+<div class="toc-page">
+  <div class="toc-title">Table of contents</div>
+
+  <div class="toc-entry"><span class="toc-text">1.&nbsp; Introduction</span><span class="toc-dots"></span><span class="toc-page-no">1</span></div>
+  <div class="toc-entry"><span class="toc-text">2.&nbsp; Data</span><span class="toc-dots"></span><span class="toc-page-no">1</span></div>
+  <div class="toc-entry"><span class="toc-text">3.&nbsp; Construction of the MomRev Portfolio</span><span class="toc-dots"></span><span class="toc-page-no">2</span></div>
+  <div class="toc-entry"><span class="toc-text">4.&nbsp; Empirical Results</span><span class="toc-dots"></span><span class="toc-page-no">2</span></div>
+  <div class="toc-subentry"><span class="toc-text">4.1.&nbsp; Performance Statistics</span><span class="toc-dots"></span><span class="toc-page-no">2</span></div>
+  <div class="toc-subentry"><span class="toc-text">4.2.&nbsp; Comparative Analysis with Chan and Ko (2006)</span><span class="toc-dots"></span><span class="toc-page-no">3</span></div>
+  <div class="toc-entry"><span class="toc-text">5.&nbsp; Time-Series Regressions</span><span class="toc-dots"></span><span class="toc-page-no">4</span></div>
+  <div class="toc-subentry"><span class="toc-text">5.1.&nbsp; What we test</span><span class="toc-dots"></span><span class="toc-page-no">4</span></div>
+  <div class="toc-subentry"><span class="toc-text">5.2.&nbsp; Results and Interpretation</span><span class="toc-dots"></span><span class="toc-page-no">5</span></div>
+  <div class="toc-entry"><span class="toc-text">6.&nbsp; Conclusion</span><span class="toc-dots"></span><span class="toc-page-no">7</span></div>
+  <div class="toc-entry"><span class="toc-text">7.&nbsp; List of References</span><span class="toc-dots"></span><span class="toc-page-no">8</span></div>
+  <div class="toc-entry"><span class="toc-text">8.&nbsp; List of Aids</span><span class="toc-dots"></span><span class="toc-page-no">8</span></div>
+  <div class="toc-entry"><span class="toc-text">9.&nbsp; Declaration of Authorship</span><span class="toc-dots"></span><span class="toc-page-no">9</span></div>
+</div>
+<div class="pagebreak"></div>
+```
+
+```{=latex}
+\thispagestyle{empty}
+{\Large\textbf{Table of contents}}
+
+\vspace{1.4cm}
+
+\noindent\textbf{1.\ Introduction}\dotfill 1
+
+\vspace{0.35cm}
+\noindent\textbf{2.\ Data}\dotfill 1
+
+\vspace{0.35cm}
+\noindent\textbf{3.\ Construction of the MomRev Portfolio}\dotfill 2
+
+\vspace{0.35cm}
+\noindent\textbf{4.\ Empirical Results}\dotfill 2
+
+\vspace{0.2cm}
+\hspace*{1cm}4.1.\ Performance Statistics\dotfill 2
+
+\vspace{0.2cm}
+\hspace*{1cm}4.2.\ Comparative Analysis with Chan and Ko (2006)\dotfill 3
+
+\vspace{0.35cm}
+\noindent\textbf{5.\ Time-Series Regressions}\dotfill 4
+
+\vspace{0.2cm}
+\hspace*{1cm}5.1.\ What we test\dotfill 4
+
+\vspace{0.2cm}
+\hspace*{1cm}5.2.\ Results and Interpretation\dotfill 5
+
+\vspace{0.35cm}
+\noindent\textbf{6.\ Conclusion}\dotfill 7
+
+\vspace{0.35cm}
+\noindent\textbf{7.\ List of References}\dotfill 8
+
+\vspace{0.35cm}
+\noindent\textbf{8.\ List of Aids}\dotfill 8
+
+\vspace{0.35cm}
+\noindent\textbf{9.\ Declaration of Authorship}\dotfill 9
+
+\newpage
+```
+
+## List of Figures
+
+**Figure 1:** Cumulative Growth of \$1: MomRev Long–Short Portfolio
+
+## List of Tables
+
+**Table 1:** MomRev long–short (D10 − D1) performance statistics
+
+**Table 2:** Time-series regressions of MomRev long–short on risk factors (Newey–West, 6 lags)
+
+**Table 3:** Alpha (Intercept) across models (Newey–West, 6 lags)
+
+```{=latex}
+\newpage
+```
+
+```{=html}
+<div class="pagebreak"></div>
+```
+
+## 1. Introduction
+
+This paper replicates the MomRev anomaly following Chan and Ko (2006). The objective is to reproduce the performance of the MomRev long–short strategy and to evaluate whether its profitability survives after controlling for standard risk factors. The empirical analysis is carried out using monthly stock return and signal data from the course database.
+
+The replication follows a standard asset pricing framework. Stocks are sorted into decile portfolios based on the MomRev signal, and the long–short factor is defined as the return difference between the highest and lowest deciles. The strategy is then evaluated using both raw performance statistics and a set of time-series regressions under the CAPM, the Fama–French three-factor model, and the Carhart four-factor model.
+
+The paper contributes to the broader literature on anomaly replication by showing whether the original profitability documented in Chan and Ko (2006) can be reproduced in the available database and whether the resulting return spread represents genuine abnormal performance or merely exposure to already established pricing factors.
+
+## 2. Data
+
+The replication uses monthly stock return data from the `crsp_monthly` table and the MomRev signal from the `crsp_monthly_signals` table within the `tidy_finance.sqlite` database. The return sample covers July 1965 to December 2001, while signal assignments are taken from June of each year. This timing convention ensures that signals are formed before the returns they are used to explain and avoids look-ahead bias.
+
+Monthly excess returns and lagged market capitalization are merged with the June signal assignments using the stock identifier (`permno`) and the corresponding signal year. Observations with missing returns, lagged market capitalization, or missing MomRev values are excluded. Portfolio returns are computed as value-weighted returns using lagged market capitalization.
+
+The original study by Chan and Ko (2006) reports a mean monthly return of 1.19% for the MomRev strategy over the 1965–2001 sample period, with a reported t-statistic of 4.38. These benchmark values serve as the main reference point for evaluating the quality of the present replication.
+
+## 3. Construction of the MomRev Portfolio
+
+The MomRev signal is used to sort stocks each month into ten decile portfolios. Decile 1 contains the stocks with the lowest signal values, while Decile 10 contains the stocks with the highest values. The long–short factor is then constructed as the return difference between the highest and lowest deciles, that is, D10 − D1.
+
+Portfolio returns are computed on a value-weighted basis using lagged market capitalization. This follows standard empirical asset pricing practice and ensures that portfolio weights are based on information known at the formation date. The resulting time series of monthly long–short returns forms the basis for the empirical performance analysis and the subsequent factor regressions.
+
+The MomRev signal combines elements of both momentum and long-term reversal effects. While momentum captures short-term continuation patterns, the reversal component reflects long-term return reversals. In this replication, both effects are jointly incorporated through the MomRev signal rather than being analyzed separately.
+
+## 4. Empirical Results
+
+### 4.1. Performance Statistics
+
+The MomRev long–short factor (D10 − D1) is constructed using monthly decile sorts based on the MomRev signal. Firms are ranked within the annual June-to-June signal assignment framework described above. All portfolio returns are value-weighted using lagged market capitalization to ensure predetermined weights and to avoid look-ahead bias.
+
+The sample period spans July 1965 to December 2001, covering 438 monthly observations and matching the benchmark period analyzed in Chan and Ko (2006). Table 1 reports summary performance statistics of the long–short portfolio, and Figure 1 illustrates the cumulative growth of \$1 invested in the strategy over the sample period.
+
+```{r}
+#| tbl-cap: "MomRev long–short (D10 − D1) performance statistics."
+
+summary_stats %>%
+  kbl(
+    digits = 4,
+    booktabs = TRUE
+  ) %>%
+  kable_styling(full_width = FALSE, latex_options = c("hold_position"))
+```
+
+### 4.2. Comparative Analysis with Chan and Ko (2006)
+
+The replication yields an average monthly return of approximately 1.34%, whereas Chan and Ko (2006) report a benchmark value of 1.19%. The replicated return is therefore slightly higher, but remains very close in economic magnitude to the original result. This close alignment indicates that the implemented portfolio construction and data handling procedures are consistent with the methodology of the original study.
+
+At the same time, the Newey–West t-statistic of 2.80 is lower than the benchmark t-statistic of 4.38 reported by Chan and Ko (2006). While this implies somewhat weaker statistical significance in the replication, the return remains statistically different from zero at conventional levels. Differences in statistical significance are not uncommon in replication exercises and can arise from several sources, including differences in the underlying data sample, the coverage of the database, and the precise implementation of standard error corrections.
+
+Importantly, the economic magnitude of the effect is preserved. The long–short strategy continues to generate a substantial positive return spread between high and low signal portfolios. This suggests that the core empirical finding of Chan and Ko (2006)—namely the existence of a profitable MomRev anomaly—is successfully reproduced in the present setting.
+
+Overall, the replication can be considered successful both in terms of sign and magnitude. While the statistical strength of the effect is somewhat weaker, the results remain economically meaningful and consistent with the original study. Minor deviations are expected and do not undermine the validity of the replication, but rather reflect natural differences in data construction and empirical implementation.
+
+```{r}
+#| fig-cap: "Cumulative Growth of $1: MomRev Long–Short Portfolio"
+
+ggplot(cum_plot_data, aes(x = month, y = cum_growth)) +
+  geom_line(linewidth = 0.8) +
+  labs(
+    x = NULL,
+    y = "Cumulative Growth of $1"
+  ) +
+  theme_minimal()
+```
+
+## 5. Time-Series Regressions
+
+### 5.1. What we test
+
+In this section, we examine whether the MomRev long–short portfolio return can be explained by standard asset pricing risk factors. Specifically, we estimate time-series regressions of the long–short excess return on the following models:
+
+- **CAPM:** market excess return
+- **Fama–French three-factor model (FF3):** market, SMB, and HML
+- **Carhart four-factor model (FF-C4):** market, SMB, HML, and momentum
+
+For each specification, the estimated intercept is interpreted as alpha, that is, the abnormal return that cannot be explained by the included factors. Statistical inference is based on Newey–West heteroskedasticity and autocorrelation consistent standard errors with six lags.
+
+### 5.2. Results and Interpretation
+
+In this subsection, the estimated alphas from the CAPM, FF3, and Carhart four-factor model are interpreted in order to assess whether the MomRev strategy delivers abnormal returns beyond standard factor exposures.
+
+The results reveal a clear and economically meaningful pattern across model specifications. Under the CAPM, the estimated alpha remains positive and statistically significant at approximately 1.19% per month. This indicates that the profitability of the MomRev long–short portfolio cannot be explained by exposure to the aggregate market factor alone. In other words, the return spread persists even after controlling for systematic market risk.
+
+When extending the model to the Fama–French three-factor specification, the estimated alpha decreases to around 0.77% per month and becomes statistically insignificant. This reduction suggests that part of the strategy’s returns can be attributed to exposure to size and value factors. In particular, the strong and statistically significant loading on SMB indicates that the portfolio has a pronounced tilt toward small-cap stocks, which contributes to its raw return performance.
+
+The most important result emerges in the Carhart four-factor model. After including the momentum factor, the estimated alpha becomes economically close to zero and statistically insignificant. This finding provides strong evidence that the apparent abnormal return of the MomRev strategy is largely captured by its exposure to momentum. The disappearance of alpha implies that the strategy does not generate returns beyond what can be explained by known risk factors once momentum is taken into account.
+
+Taken together, these results suggest that while the MomRev strategy appears highly profitable in the raw portfolio analysis, its return premium is not independent. Instead, it reflects exposure to well-established factors, most notably momentum. This highlights an important insight from empirical asset pricing: statistically significant returns in portfolio sorts do not necessarily imply the existence of a new anomaly, but may instead reflect combinations of existing risk premia.
+
+From a replication perspective, these findings are consistent with the broader literature and reinforce the interpretation that MomRev is closely related to existing factor structures rather than representing a distinct and unexplained source of abnormal returns.
+
+
+
+```{r}
+reg_results %>%
+  kbl(
+    digits = 4,
+    caption = "Time-series regressions of MomRev long–short on risk factors (Newey–West, 6 lags).",
+    escape = TRUE,
+    booktabs = TRUE
+  ) %>%
+  kable_styling(full_width = FALSE, latex_options = c("hold_position"))
+```
+
+```{r}
+alpha_table %>%
+  kbl(
+    digits = 4,
+    caption = "Alpha (Intercept) across models (Newey–West, 6 lags).",
+    booktabs = TRUE
+  ) %>%
+  kable_styling(full_width = FALSE, latex_options = c("hold_position"))
+```
+
+```{=latex}
+\newpage
+```
+
+## 6. Conclusion
+
+This paper replicates the MomRev anomaly of Chan and Ko (2006) using monthly return data and signal information from the `tidy_finance.sqlite` database. The replicated long–short portfolio produces an average monthly return of approximately 1.34% with a Newey–West t-statistic of 2.80, which is close to the benchmark result reported in the original paper. In this sense, the replication can be considered successful, as it reproduces the sign, magnitude, and overall economic relevance of the anomaly.
+
+Beyond matching the original results, the analysis also provides additional insights into the robustness of the strategy. While the return spread remains economically meaningful, the statistical strength is somewhat lower than in the original study. Such deviations are common in empirical replication exercises and may arise from differences in data coverage, sample construction, or implementation details. Nevertheless, the core finding of a positive and significant return spread is preserved.
+
+The regression analysis further refines the interpretation of the MomRev strategy. Under the CAPM, the alpha remains positive and statistically significant, indicating that the return spread cannot be explained by market exposure alone. Once the Fama–French three-factor model is applied, the alpha declines and loses statistical significance, suggesting that part of the return premium is related to size and value characteristics. Finally, under the Carhart four-factor model, the alpha becomes economically negligible and statistically insignificant, highlighting the importance of momentum exposure in explaining the observed returns.
+
+These findings imply that the profitability of the MomRev strategy is not independent of known risk factors. Instead, the strategy appears to capture a combination of existing effects, particularly momentum, rather than representing a distinct and unexplained anomaly. This result is consistent with the broader empirical asset pricing literature, where many apparent anomalies are shown to be linked to established factor structures once additional controls are introduced.
+
+Overall, the replication confirms that the MomRev strategy generates a positive return spread in the sample period, but also demonstrates that this profitability is largely explained by factor exposures. This highlights the importance of considering multiple risk factors when evaluating asset pricing anomalies and reinforces the value of replication studies in validating and interpreting empirical findings.
+
+```{=latex}
+\newpage
+```
+
+## 7. List of References
+
+Chan, Kalok, and Hung Wan Kot. 2006. *Price Reversal and Momentum Strategies*.
+
+Carhart, Mark M. 1997. “On Persistence in Mutual Fund Performance.” *The Journal of Finance* 52(1): 57–82.
+
+Fama, Eugene F., and Kenneth R. French. 1993. “Common Risk Factors in the Returns on Stocks and Bonds.” *Journal of Financial Economics* 33(1): 3–56.
+
+Newey, Whitney K., and Kenneth D. West. 1987. “A Simple, Positive Semi-definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix.” *Econometrica* 55(3): 703–708.
+
+Sharpe, William F. 1964. “Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk.” *The Journal of Finance* 19(3): 425–442.
+
+Lintner, John. 1965. “The Valuation of Risk Assets and the Selection of Risky Investments in Stock Portfolios and Capital Budgets.” *The Review of Economics and Statistics* 47(1): 13–37.
+
+## 8. List of Aids
+
+The following aids were used in the preparation of this seminar paper:
+
+- R and RStudio
+- Quarto
+- `tidyverse`, `DBI`, `RSQLite`, `dbplyr`, `lmtest`, `sandwich`, `knitr`, and `kableExtra`
+- The `tidy_finance.sqlite` database made available in the course environment
+- ChatGPT was used for language support, structuring assistance, and debugging help. All calculations, interpretations, and final checks were reviewed by the author.
+
+```{=latex}
+\newpage
+```
+
+## 9. Declaration of Authorship
+
+I hereby declare that I have written this seminar paper independently and have used only the sources and aids indicated. All passages taken literally or in substance from published or unpublished sources have been marked as such. I am aware that any violation of these principles may lead to academic consequences.
+
+\vspace{2cm}
+
+Vaduz, \today
+
+\vspace{2cm}
+
+\rule{10cm}{0.4pt}
+
+Marc André Burtscher
+
+```{r}
+dbDisconnect(tidy_finance)
+```

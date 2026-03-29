@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.555">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="">
+
+<title>momrev_replication_burtscher_rebuilt3-(2</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="momrev_replication_burtscher_REBUILT3 (2)_files/libs/clipboard/clipboard.min.js"></script>
+<script src="momrev_replication_burtscher_REBUILT3 (2)_files/libs/quarto-html/quarto.js"></script>
+<script src="momrev_replication_burtscher_REBUILT3 (2)_files/libs/quarto-html/popper.min.js"></script>
+<script src="momrev_replication_burtscher_REBUILT3 (2)_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="momrev_replication_burtscher_REBUILT3 (2)_files/libs/quarto-html/anchor.min.js"></script>
+<link href="momrev_replication_burtscher_REBUILT3 (2)_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="momrev_replication_burtscher_REBUILT3 (2)_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="momrev_replication_burtscher_REBUILT3 (2)_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="momrev_replication_burtscher_REBUILT3 (2)_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="momrev_replication_burtscher_REBUILT3 (2)_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="momrev_replication_burtscher_REBUILT3 (2)_files/libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="momrev_replication_burtscher_REBUILT3 (2)_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="momrev_replication_burtscher_REBUILT3--2-.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<main class="content" id="quarto-document-content">
+
+
+
+
+<style>
+.toc-page { margin-top: 1.2rem; }
+.toc-title { font-size: 2.1rem; font-weight: 700; margin-bottom: 2.2rem; }
+.toc-entry, .toc-subentry {
+  display: flex;
+  align-items: baseline;
+  margin: 0.95rem 0;
+  color: #0837d1;
+}
+.toc-entry { font-size: 1.35rem; font-weight: 700; }
+.toc-subentry { font-size: 1.08rem; font-weight: 500; margin-left: 2rem; }
+.toc-text { white-space: nowrap; }
+.toc-dots {
+  flex: 1 1 auto;
+  border-bottom: 2px dotted #444;
+  margin: 0 0.8rem 0 0.8rem;
+  transform: translateY(-0.18rem);
+}
+.toc-page-no { min-width: 2rem; text-align: right; color: #111; }
+.pagebreak { page-break-after: always; }
+.centerpage { text-align: center; line-height: 1.85; }
+</style>
+<div style="height: 8vh;"></div>
+<div class="centerpage">
+  <div style="font-size: 1.1em; font-weight: 600;">UNIVERSITY OF LIECHTENSTEIN</div>
+  <div style="height: 6vh;"></div>
+  <div style="font-size: 1.85em; font-weight: 700;">Replication and Asset Pricing Analysis of the<br>MomRev Anomaly<br>(1965–2001)</div>
+  <div style="height: 5vh;"></div>
+  <div style="font-size: 1.2em;">Seminar Paper</div>
+  <div style="height: 4vh;"></div>
+  <div>Course: Empirical Methods</div>
+  <div>Programme: Master in Innovative Finance</div>
+  <div style="height: 4vh;"></div>
+  <div>Submitted by</div>
+  <div style="font-weight: 600;">Marc André Burtscher</div>
+  <div style="height: 3vh;"></div>
+  <div>Submitted to</div>
+  <div>Prof. Dr. Gianluca De Nard</div>
+  <div>Prof. Dr. Sebastian Stöckl</div>
+</div>
+<div class="pagebreak"></div>
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
+<p>This seminar paper replicates the MomRev anomaly following Chan and Ko (2006) and evaluates the performance of the corresponding long–short strategy in the period from 1965 to 2001. Stocks are sorted into decile portfolios based on the June signal assignment, and monthly value-weighted long–short returns are computed as the difference between the highest and lowest signal deciles. The results show that the replicated strategy produces a positive and statistically significant average return in the raw portfolio analysis. Additional time-series regressions reveal that the return spread remains significant under the CAPM, becomes weaker under the Fama–French three-factor model, and disappears in the Carhart four-factor model once momentum is included. Overall, the replication is broadly consistent with the original findings and suggests that the profitability of the MomRev strategy is largely explained by its exposure to established risk factors, especially momentum.</p>
+<p><strong>Keywords:</strong> MomRev, anomaly replication, momentum, long-term reversal, factor models, CAPM, Fama–French, Carhart</p>
+<div style="page-break-after: always;"></div>
+<div class="pagebreak"></div>
+<div class="toc-page">
+  <div class="toc-title">Table of contents</div>
+
+  <div class="toc-entry"><span class="toc-text">1.&nbsp; Introduction</span><span class="toc-dots"></span><span class="toc-page-no">1</span></div>
+  <div class="toc-entry"><span class="toc-text">2.&nbsp; Data</span><span class="toc-dots"></span><span class="toc-page-no">1</span></div>
+  <div class="toc-entry"><span class="toc-text">3.&nbsp; Construction of the MomRev Portfolio</span><span class="toc-dots"></span><span class="toc-page-no">2</span></div>
+  <div class="toc-entry"><span class="toc-text">4.&nbsp; Empirical Results</span><span class="toc-dots"></span><span class="toc-page-no">2</span></div>
+  <div class="toc-subentry"><span class="toc-text">4.1.&nbsp; Performance Statistics</span><span class="toc-dots"></span><span class="toc-page-no">2</span></div>
+  <div class="toc-subentry"><span class="toc-text">4.2.&nbsp; Comparative Analysis with Chan and Ko (2006)</span><span class="toc-dots"></span><span class="toc-page-no">3</span></div>
+  <div class="toc-entry"><span class="toc-text">5.&nbsp; Time-Series Regressions</span><span class="toc-dots"></span><span class="toc-page-no">4</span></div>
+  <div class="toc-subentry"><span class="toc-text">5.1.&nbsp; What we test</span><span class="toc-dots"></span><span class="toc-page-no">4</span></div>
+  <div class="toc-subentry"><span class="toc-text">5.2.&nbsp; Results and Interpretation</span><span class="toc-dots"></span><span class="toc-page-no">5</span></div>
+  <div class="toc-entry"><span class="toc-text">6.&nbsp; Conclusion</span><span class="toc-dots"></span><span class="toc-page-no">7</span></div>
+  <div class="toc-entry"><span class="toc-text">7.&nbsp; List of References</span><span class="toc-dots"></span><span class="toc-page-no">8</span></div>
+  <div class="toc-entry"><span class="toc-text">8.&nbsp; List of Aids</span><span class="toc-dots"></span><span class="toc-page-no">8</span></div>
+  <div class="toc-entry"><span class="toc-text">9.&nbsp; Declaration of Authorship</span><span class="toc-dots"></span><span class="toc-page-no">9</span></div>
+</div>
+<div class="pagebreak"></div>
+</section>
+<section id="list-of-figures" class="level2">
+<h2 class="anchored" data-anchor-id="list-of-figures">List of Figures</h2>
+<p><strong>Figure 1:</strong> Cumulative Growth of $1: MomRev Long–Short Portfolio</p>
+</section>
+<section id="list-of-tables" class="level2">
+<h2 class="anchored" data-anchor-id="list-of-tables">List of Tables</h2>
+<p><strong>Table 1:</strong> MomRev long–short (D10 − D1) performance statistics</p>
+<p><strong>Table 2:</strong> Time-series regressions of MomRev long–short on risk factors (Newey–West, 6 lags)</p>
+<p><strong>Table 3:</strong> Alpha (Intercept) across models (Newey–West, 6 lags)</p>
+<div style="page-break-after: always;"></div>
+<div class="pagebreak"></div>
+</section>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>This paper replicates the MomRev anomaly following Chan and Ko (2006). The objective is to reproduce the performance of the MomRev long–short strategy and to evaluate whether its profitability survives after controlling for standard risk factors. The empirical analysis is carried out using monthly stock return and signal data from the course database.</p>
+<p>The replication follows a standard asset pricing framework. Stocks are sorted into decile portfolios based on the MomRev signal, and the long–short factor is defined as the return difference between the highest and lowest deciles. The strategy is then evaluated using both raw performance statistics and a set of time-series regressions under the CAPM, the Fama–French three-factor model, and the Carhart four-factor model.</p>
+<p>The paper contributes to the broader literature on anomaly replication by showing whether the original profitability documented in Chan and Ko (2006) can be reproduced in the available database and whether the resulting return spread represents genuine abnormal performance or merely exposure to already established pricing factors.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">2. Data</h2>
+<p>The replication uses monthly stock return data from the <code>crsp_monthly</code> table and the MomRev signal from the <code>crsp_monthly_signals</code> table within the <code>tidy_finance.sqlite</code> database. The return sample covers July 1965 to December 2001, while signal assignments are taken from June of each year. This timing convention ensures that signals are formed before the returns they are used to explain and avoids look-ahead bias.</p>
+<p>Monthly excess returns and lagged market capitalization are merged with the June signal assignments using the stock identifier (<code>permno</code>) and the corresponding signal year. Observations with missing returns, lagged market capitalization, or missing MomRev values are excluded. Portfolio returns are computed as value-weighted returns using lagged market capitalization.</p>
+<p>The original study by Chan and Ko (2006) reports a mean monthly return of 1.19% for the MomRev strategy over the 1965–2001 sample period, with a reported t-statistic of 4.38. These benchmark values serve as the main reference point for evaluating the quality of the present replication.</p>
+</section>
+<section id="construction-of-the-momrev-portfolio" class="level2">
+<h2 class="anchored" data-anchor-id="construction-of-the-momrev-portfolio">3. Construction of the MomRev Portfolio</h2>
+<p>The MomRev signal is used to sort stocks each month into ten decile portfolios. Decile 1 contains the stocks with the lowest signal values, while Decile 10 contains the stocks with the highest values. The long–short factor is then constructed as the return difference between the highest and lowest deciles, that is, D10 − D1.</p>
+<p>Portfolio returns are computed on a value-weighted basis using lagged market capitalization. This follows standard empirical asset pricing practice and ensures that portfolio weights are based on information known at the formation date. The resulting time series of monthly long–short returns forms the basis for the empirical performance analysis and the subsequent factor regressions.</p>
+<p>The MomRev signal combines elements of both momentum and long-term reversal effects. While momentum captures short-term continuation patterns, the reversal component reflects long-term return reversals. In this replication, both effects are jointly incorporated through the MomRev signal rather than being analyzed separately.</p>
+</section>
+<section id="empirical-results" class="level2">
+<h2 class="anchored" data-anchor-id="empirical-results">4. Empirical Results</h2>
+<section id="performance-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="performance-statistics">4.1. Performance Statistics</h3>
+<p>The MomRev long–short factor (D10 − D1) is constructed using monthly decile sorts based on the MomRev signal. Firms are ranked within the annual June-to-June signal assignment framework described above. All portfolio returns are value-weighted using lagged market capitalization to ensure predetermined weights and to avoid look-ahead bias.</p>
+<p>The sample period spans July 1965 to December 2001, covering 438 monthly observations and matching the benchmark period analyzed in Chan and Ko (2006). Table 1 reports summary performance statistics of the long–short portfolio, and Figure 1 illustrates the cumulative growth of $1 invested in the strategy over the sample period.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>MomRev long–short (D10 − D1) performance statistics.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean monthly return</td>
+<td style="text-align: right;">0.0134</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Standard deviation</td>
+<td style="text-align: right;">0.0925</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Newey–West t-stat (6 lags)</td>
+<td style="text-align: right;">2.8003</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">p-value</td>
+<td style="text-align: right;">0.0053</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Number of months</td>
+<td style="text-align: right;">438.0000</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</section>
+<section id="comparative-analysis-with-chan-and-ko-2006" class="level3">
+<h3 class="anchored" data-anchor-id="comparative-analysis-with-chan-and-ko-2006">4.2. Comparative Analysis with Chan and Ko (2006)</h3>
+<p>The replication yields an average monthly return of approximately 1.34%, whereas Chan and Ko (2006) report a benchmark value of 1.19%. The replicated return is therefore slightly higher, but remains very close in economic magnitude to the original result. This close alignment indicates that the implemented portfolio construction and data handling procedures are consistent with the methodology of the original study.</p>
+<p>At the same time, the Newey–West t-statistic of 2.80 is lower than the benchmark t-statistic of 4.38 reported by Chan and Ko (2006). While this implies somewhat weaker statistical significance in the replication, the return remains statistically different from zero at conventional levels. Differences in statistical significance are not uncommon in replication exercises and can arise from several sources, including differences in the underlying data sample, the coverage of the database, and the precise implementation of standard error corrections.</p>
+<p>Importantly, the economic magnitude of the effect is preserved. The long–short strategy continues to generate a substantial positive return spread between high and low signal portfolios. This suggests that the core empirical finding of Chan and Ko (2006)—namely the existence of a profitable MomRev anomaly—is successfully reproduced in the present setting.</p>
+<p>Overall, the replication can be considered successful both in terms of sign and magnitude. While the statistical strength of the effect is somewhat weaker, the results remain economically meaningful and consistent with the original study. Minor deviations are expected and do not undermine the validity of the replication, but rather reflect natural differences in data construction and empirical implementation.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="momrev_replication_burtscher_REBUILT3--2-_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Cumulative Growth of $1: MomRev Long–Short Portfolio</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="time-series-regressions" class="level2">
+<h2 class="anchored" data-anchor-id="time-series-regressions">5. Time-Series Regressions</h2>
+<section id="what-we-test" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-test">5.1. What we test</h3>
+<p>In this section, we examine whether the MomRev long–short portfolio return can be explained by standard asset pricing risk factors. Specifically, we estimate time-series regressions of the long–short excess return on the following models:</p>
+<ul>
+<li><strong>CAPM:</strong> market excess return</li>
+<li><strong>Fama–French three-factor model (FF3):</strong> market, SMB, and HML</li>
+<li><strong>Carhart four-factor model (FF-C4):</strong> market, SMB, HML, and momentum</li>
+</ul>
+<p>For each specification, the estimated intercept is interpreted as alpha, that is, the abnormal return that cannot be explained by the included factors. Statistical inference is based on Newey–West heteroskedasticity and autocorrelation consistent standard errors with six lags.</p>
+</section>
+<section id="results-and-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="results-and-interpretation">5.2. Results and Interpretation</h3>
+<p>In this subsection, the estimated alphas from the CAPM, FF3, and Carhart four-factor model are interpreted in order to assess whether the MomRev strategy delivers abnormal returns beyond standard factor exposures.</p>
+<p>The results reveal a clear and economically meaningful pattern across model specifications. Under the CAPM, the estimated alpha remains positive and statistically significant at approximately 1.19% per month. This indicates that the profitability of the MomRev long–short portfolio cannot be explained by exposure to the aggregate market factor alone. In other words, the return spread persists even after controlling for systematic market risk.</p>
+<p>When extending the model to the Fama–French three-factor specification, the estimated alpha decreases to around 0.77% per month and becomes statistically insignificant. This reduction suggests that part of the strategy’s returns can be attributed to exposure to size and value factors. In particular, the strong and statistically significant loading on SMB indicates that the portfolio has a pronounced tilt toward small-cap stocks, which contributes to its raw return performance.</p>
+<p>The most important result emerges in the Carhart four-factor model. After including the momentum factor, the estimated alpha becomes economically close to zero and statistically insignificant. This finding provides strong evidence that the apparent abnormal return of the MomRev strategy is largely captured by its exposure to momentum. The disappearance of alpha implies that the strategy does not generate returns beyond what can be explained by known risk factors once momentum is taken into account.</p>
+<p>Taken together, these results suggest that while the MomRev strategy appears highly profitable in the raw portfolio analysis, its return premium is not independent. Instead, it reflects exposure to well-established factors, most notably momentum. This highlights an important insight from empirical asset pricing: statistically significant returns in portfolio sorts do not necessarily imply the existence of a new anomaly, but may instead reflect combinations of existing risk premia.</p>
+<p>From a replication perspective, these findings are consistent with the broader literature and reinforce the interpretation that MomRev is closely related to existing factor structures rather than representing a distinct and unexplained source of abnormal returns.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>Time-series regressions of MomRev long–short on risk factors (Newey–West, 6 lags).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Model</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CAPM</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">0.0119</td>
+<td style="text-align: right;">2.6160</td>
+<td style="text-align: right;">0.0092</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CAPM</td>
+<td style="text-align: left;">mkt_excess</td>
+<td style="text-align: right;">0.3134</td>
+<td style="text-align: right;">2.5261</td>
+<td style="text-align: right;">0.0119</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FF3</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">0.0077</td>
+<td style="text-align: right;">1.5615</td>
+<td style="text-align: right;">0.1191</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FF3</td>
+<td style="text-align: left;">mkt_excess</td>
+<td style="text-align: right;">0.2524</td>
+<td style="text-align: right;">1.9540</td>
+<td style="text-align: right;">0.0513</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FF3</td>
+<td style="text-align: left;">smb</td>
+<td style="text-align: right;">0.9556</td>
+<td style="text-align: right;">4.1307</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FF3</td>
+<td style="text-align: left;">hml</td>
+<td style="text-align: right;">0.5267</td>
+<td style="text-align: right;">1.8342</td>
+<td style="text-align: right;">0.0673</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FF-C4</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">-0.0009</td>
+<td style="text-align: right;">-0.1944</td>
+<td style="text-align: right;">0.8459</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FF-C4</td>
+<td style="text-align: left;">mkt_excess</td>
+<td style="text-align: right;">0.3122</td>
+<td style="text-align: right;">2.2803</td>
+<td style="text-align: right;">0.0231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FF-C4</td>
+<td style="text-align: left;">smb</td>
+<td style="text-align: right;">0.9744</td>
+<td style="text-align: right;">4.7061</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FF-C4</td>
+<td style="text-align: left;">hml</td>
+<td style="text-align: right;">0.7453</td>
+<td style="text-align: right;">2.7982</td>
+<td style="text-align: right;">0.0054</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FF-C4</td>
+<td style="text-align: left;">mom</td>
+<td style="text-align: right;">0.8010</td>
+<td style="text-align: right;">6.1800</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>Alpha (Intercept) across models (Newey–West, 6 lags).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Model</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CAPM</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">0.0119</td>
+<td style="text-align: right;">2.6160</td>
+<td style="text-align: right;">0.0092</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FF3</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">0.0077</td>
+<td style="text-align: right;">1.5615</td>
+<td style="text-align: right;">0.1191</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FF-C4</td>
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">-0.0009</td>
+<td style="text-align: right;">-0.1944</td>
+<td style="text-align: right;">0.8459</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">6. Conclusion</h2>
+<p>This paper replicates the MomRev anomaly of Chan and Ko (2006) using monthly return data and signal information from the <code>tidy_finance.sqlite</code> database. The replicated long–short portfolio produces an average monthly return of approximately 1.34% with a Newey–West t-statistic of 2.80, which is close to the benchmark result reported in the original paper. In this sense, the replication can be considered successful, as it reproduces the sign, magnitude, and overall economic relevance of the anomaly.</p>
+<p>Beyond matching the original results, the analysis also provides additional insights into the robustness of the strategy. While the return spread remains economically meaningful, the statistical strength is somewhat lower than in the original study. Such deviations are common in empirical replication exercises and may arise from differences in data coverage, sample construction, or implementation details. Nevertheless, the core finding of a positive and significant return spread is preserved.</p>
+<p>The regression analysis further refines the interpretation of the MomRev strategy. Under the CAPM, the alpha remains positive and statistically significant, indicating that the return spread cannot be explained by market exposure alone. Once the Fama–French three-factor model is applied, the alpha declines and loses statistical significance, suggesting that part of the return premium is related to size and value characteristics. Finally, under the Carhart four-factor model, the alpha becomes economically negligible and statistically insignificant, highlighting the importance of momentum exposure in explaining the observed returns.</p>
+<p>These findings imply that the profitability of the MomRev strategy is not independent of known risk factors. Instead, the strategy appears to capture a combination of existing effects, particularly momentum, rather than representing a distinct and unexplained anomaly. This result is consistent with the broader empirical asset pricing literature, where many apparent anomalies are shown to be linked to established factor structures once additional controls are introduced.</p>
+<p>Overall, the replication confirms that the MomRev strategy generates a positive return spread in the sample period, but also demonstrates that this profitability is largely explained by factor exposures. This highlights the importance of considering multiple risk factors when evaluating asset pricing anomalies and reinforces the value of replication studies in validating and interpreting empirical findings.</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="list-of-references" class="level2">
+<h2 class="anchored" data-anchor-id="list-of-references">7. List of References</h2>
+<p>Chan, Kalok, and Hung Wan Kot. 2006. <em>Price Reversal and Momentum Strategies</em>.</p>
+<p>Carhart, Mark M. 1997. “On Persistence in Mutual Fund Performance.” <em>The Journal of Finance</em> 52(1): 57–82.</p>
+<p>Fama, Eugene F., and Kenneth R. French. 1993. “Common Risk Factors in the Returns on Stocks and Bonds.” <em>Journal of Financial Economics</em> 33(1): 3–56.</p>
+<p>Newey, Whitney K., and Kenneth D. West. 1987. “A Simple, Positive Semi-definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix.” <em>Econometrica</em> 55(3): 703–708.</p>
+<p>Sharpe, William F. 1964. “Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk.” <em>The Journal of Finance</em> 19(3): 425–442.</p>
+<p>Lintner, John. 1965. “The Valuation of Risk Assets and the Selection of Risky Investments in Stock Portfolios and Capital Budgets.” <em>The Review of Economics and Statistics</em> 47(1): 13–37.</p>
+</section>
+<section id="list-of-aids" class="level2">
+<h2 class="anchored" data-anchor-id="list-of-aids">8. List of Aids</h2>
+<p>The following aids were used in the preparation of this seminar paper:</p>
+<ul>
+<li>R and RStudio</li>
+<li>Quarto</li>
+<li><code>tidyverse</code>, <code>DBI</code>, <code>RSQLite</code>, <code>dbplyr</code>, <code>lmtest</code>, <code>sandwich</code>, <code>knitr</code>, and <code>kableExtra</code></li>
+<li>The <code>tidy_finance.sqlite</code> database made available in the course environment</li>
+<li>ChatGPT was used for language support, structuring assistance, and debugging help. All calculations, interpretations, and final checks were reviewed by the author.</li>
+</ul>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="declaration-of-authorship" class="level2">
+<h2 class="anchored" data-anchor-id="declaration-of-authorship">9. Declaration of Authorship</h2>
+<p>I hereby declare that I have written this seminar paper independently and have used only the sources and aids indicated. All passages taken literally or in substance from published or unpublished sources have been marked as such. I am aware that any violation of these principles may lead to academic consequences.</p>
+<p>Vaduz, </p>
+<p>Marc André Burtscher</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
